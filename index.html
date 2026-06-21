@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+        content="Imparare l'AI con Claude: corso interattivo e gratuito in italiano per principianti assoluti. Moduli, quiz, laboratorio prompt e attestato finale. Nessun dato raccolto." />
+  <meta name="theme-color" content="#2563eb" />
+  <title>Imparare l'AI con Claude</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>" />
+</head>
+<body>
+  <!-- Link di salto per la navigazione da tastiera / screen reader -->
+  <a class="skip-link" href="#contenuto-principale">Salta al contenuto principale</a>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="app-header" id="app-header">
+    <div class="app-header__inner">
+      <a class="brand" href="#" data-route="dashboard" aria-label="Imparare l'AI con Claude, vai alla dashboard">
+        <span class="brand__logo" aria-hidden="true">🤖</span>
+        <span class="brand__text">
+          <span class="brand__title">Imparare l'AI con Claude</span>
+          <span class="brand__subtitle">Corso interattivo per principianti</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigazione principale">
+        <ul class="main-nav__list" id="main-nav-list">
+          <li><button class="nav-btn" data-route="dashboard" type="button">Dashboard</button></li>
+          <li><button class="nav-btn" data-route="moduli" type="button">Moduli</button></li>
+          <li><button class="nav-btn" data-route="laboratorio" type="button">Laboratorio</button></li>
+          <li><button class="nav-btn" data-route="riepilogo" type="button">Riepilogo</button></li>
+        </ul>
+      </nav>
+
+      <button class="menu-toggle" id="menu-toggle" type="button"
+              aria-expanded="false" aria-controls="main-nav-list" aria-label="Apri il menu di navigazione">
+        <span class="menu-toggle__bar" aria-hidden="true"></span>
+        <span class="menu-toggle__bar" aria-hidden="true"></span>
+        <span class="menu-toggle__bar" aria-hidden="true"></span>
+      </button>
+    </div>
+    <!-- Barra di avanzamento globale in cima -->
+    <div class="global-progress" role="progressbar" aria-label="Avanzamento complessivo del corso"
+         aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="global-progress">
+      <div class="global-progress__fill" id="global-progress-fill"></div>
+    </div>
+  </header>
+
+  <!-- ===================== MAIN ===================== -->
+  <main id="contenuto-principale" class="app-main" tabindex="-1">
+    <!-- Le viste vengono iniettate qui da js/app.js -->
+    <div id="view-root"></div>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="app-footer">
+    <div class="app-footer__inner">
+      <p class="app-footer__note">
+        <span aria-hidden="true">🔒</span>
+        Nessun dato personale viene raccolto: i tuoi progressi restano solo su questo dispositivo
+        (nel <em>localStorage</em> del browser).
+      </p>
+      <p class="app-footer__note app-footer__note--muted">
+        Strumento didattico dimostrativo. Le risposte "AI" mostrate sono simulate localmente e non
+        provengono da un modello reale. L'AI è uno strumento: verifica sempre con il giudizio umano.
+      </p>
+      <p class="app-footer__actions">
+        <button class="link-btn" id="reset-progress" type="button">Azzera i miei progressi</button>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Regione per annunci agli screen reader (non visibile) -->
+  <div class="sr-only" role="status" aria-live="assertive" id="sr-announcer"></div>
+
+  <!-- Contenitore per piccole notifiche "toast" -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
