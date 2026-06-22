@@ -1703,6 +1703,80 @@
     }
   }
 
+  /* ---- Tema chiaro/scuro (preferenza locale, utile al risparmio energia) ---- */
+  const THEME_KEY = "imparare-ai-con-claude:theme";
+
+  function getStoredTheme() {
+    try {
+      const t = localStorage.getItem(THEME_KEY);
+      return t === "dark" || t === "light" ? t : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function systemPrefersDark() {
+    return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  }
+
+  function currentTheme() {
+    return (
+      document.documentElement.getAttribute("data-theme") ||
+      (systemPrefersDark() ? "dark" : "light")
+    );
+  }
+
+  function updateThemeToggle(theme) {
+    const btn = $("#theme-toggle");
+    if (!btn) return;
+    const dark = theme === "dark";
+    btn.setAttribute("aria-pressed", dark ? "true" : "false");
+    btn.setAttribute(
+      "aria-label",
+      dark ? "Attiva il tema chiaro" : "Attiva il tema scuro (risparmio energia)"
+    );
+    const icon = $(".theme-toggle__icon", btn);
+    if (icon) icon.textContent = dark ? "☀️" : "🌙";
+  }
+
+  function applyTheme(theme, persist) {
+    document.documentElement.setAttribute("data-theme", theme);
+    if (persist) {
+      try {
+        localStorage.setItem(THEME_KEY, theme);
+      } catch (e) {}
+    }
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", theme === "dark" ? "#0c0e14" : "#2563eb");
+    updateThemeToggle(theme);
+  }
+
+  function toggleTheme() {
+    const next = currentTheme() === "dark" ? "light" : "dark";
+    applyTheme(next, true);
+    toast(next === "dark" ? "Tema scuro attivato." : "Tema chiaro attivato.", "success");
+    announce(next === "dark" ? "Tema scuro attivato." : "Tema chiaro attivato.");
+  }
+
+  function setupTheme() {
+    // Allinea interruttore e meta-color al tema già impostato dallo script
+    // anti-flash nel <head>. persist=false: non sovrascrive la scelta utente.
+    applyTheme(currentTheme(), false);
+
+    const btn = $("#theme-toggle");
+    if (btn) btn.addEventListener("click", toggleTheme);
+
+    // Se l'utente non ha mai scelto, segui in tempo reale le preferenze di sistema.
+    if (window.matchMedia) {
+      const mq = window.matchMedia("(prefers-color-scheme: dark)");
+      const onChange = function (e) {
+        if (!getStoredTheme()) applyTheme(e.matches ? "dark" : "light", false);
+      };
+      if (mq.addEventListener) mq.addEventListener("change", onChange);
+      else if (mq.addListener) mq.addListener(onChange);
+    }
+  }
+
   function setupChrome() {
     // Navigazione (delegata su tutto l'header).
     document.querySelectorAll("[data-route]").forEach(function (el) {
@@ -1756,6 +1830,7 @@
 
   function init() {
     setupChrome();
+    setupTheme();
     window.addEventListener("hashchange", render);
     // Rotta iniziale di default.
     if (!location.hash) location.hash = "#/dashboard";

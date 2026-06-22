@@ -6,6 +6,25 @@
   <meta name="description"
         content="Imparare l'AI con Claude: corso interattivo e gratuito in italiano per principianti assoluti. Moduli, quiz, laboratorio prompt e attestato finale. Nessun dato raccolto." />
   <meta name="theme-color" content="#2563eb" />
+  <!-- Imposta subito il tema (chiaro/scuro) prima del rendering, per evitare
+       il "flash" bianco al caricamento. Usa la preferenza salvata o, in sua
+       assenza, quella di sistema. -->
+  <script>
+    (function () {
+      try {
+        var key = "imparare-ai-con-claude:theme";
+        var t = localStorage.getItem(key);
+        if (t !== "dark" && t !== "light") {
+          t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light";
+        }
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
   <title>Imparare l'AI con Claude</title>
   <link rel="stylesheet" href="css/styles.css" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>" />
@@ -34,12 +53,19 @@
         </ul>
       </nav>
 
-      <button class="menu-toggle" id="menu-toggle" type="button"
-              aria-expanded="false" aria-controls="main-nav-list" aria-label="Apri il menu di navigazione">
-        <span class="menu-toggle__bar" aria-hidden="true"></span>
-        <span class="menu-toggle__bar" aria-hidden="true"></span>
-        <span class="menu-toggle__bar" aria-hidden="true"></span>
-      </button>
+      <div class="header-actions">
+        <button class="theme-toggle" id="theme-toggle" type="button"
+                aria-pressed="false" aria-label="Attiva il tema scuro (risparmio energia)"
+                title="Cambia tema chiaro/scuro">
+          <span class="theme-toggle__icon" aria-hidden="true">🌙</span>
+        </button>
+        <button class="menu-toggle" id="menu-toggle" type="button"
+                aria-expanded="false" aria-controls="main-nav-list" aria-label="Apri il menu di navigazione">
+          <span class="menu-toggle__bar" aria-hidden="true"></span>
+          <span class="menu-toggle__bar" aria-hidden="true"></span>
+          <span class="menu-toggle__bar" aria-hidden="true"></span>
+        </button>
+      </div>
     </div>
     <!-- Barra di avanzamento globale in cima -->
     <div class="global-progress" role="progressbar" aria-label="Avanzamento complessivo del corso"

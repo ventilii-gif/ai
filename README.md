@@ -27,6 +27,9 @@ build, nessuna dipendenza. Si apre direttamente nel browser.
   per le richieste troppo vaghe, con punteggio di chiarezza e versione migliorata dimostrativa.
 - **Pagina di riepilogo** con i **badge di completamento** e il **riepilogo degli errori più frequenti**.
 - **Attestato finale testuale** copiabile e scaricabile (`.txt`).
+- **Tema chiaro/scuro** 🌙 con interruttore nell'header: la modalità scura è pensata per il
+  **risparmio energetico** (utile sugli schermi OLED) e il comfort visivo. La preferenza è salvata
+  in locale, rispetta `prefers-color-scheme` di sistema e si applica senza "flash" al caricamento.
 
 ## 🧩 Componenti principali
 
@@ -79,6 +82,8 @@ Poi visita `http://localhost:8000`.
 - Ruoli e attributi **ARIA** (progressbar, status/live region, `aria-current`, `aria-label`).
 - Icone decorative (emoji) marcate `aria-hidden`, con etichette testuali per le informazioni utili.
 - Layout **responsive** (mobile-first) e supporto a `prefers-reduced-motion`.
+- **Tema chiaro/scuro** con contrasto elevato in entrambe le modalità; l'interruttore espone
+  `aria-pressed` e un'etichetta che cambia in base allo stato.
 
 ## 🧠 Messaggio educativo di fondo
 
